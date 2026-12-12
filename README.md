@@ -1,189 +1,223 @@
 # 🛩️ UAV Photogrammetry and 3D Terrain Modelling Using Agisoft Metashape
 
-### Digital Photogrammetry | 3D Reconstruction | Point Cloud Processing | DEM Generation
+### Digital Photogrammetry | 3D Reconstruction | Point Cloud Processing | Terrain Analysis
 
-**Developed by:** Sudip Adhikary
-**Field:** MSc Geoinformatics | GIS and Remote Sensing
-**Software:** Agisoft Metashape
-**Dataset:** PIX4D Example Dataset – Switzerland
+**Project Documentation:** Sudip Adhikary  
+**Academic Programme:** M.Sc. Geoinformatics  
+**Software:** Agisoft Metashape  
+**Dataset:** PIX4D Example Dataset – Switzerland  
 **Data Type:** UAV RGB Imagery and Photogrammetric Data
 
 ---
 
 ## 1. Project Overview
 
-This project focuses on UAV-based photogrammetric processing and 3D terrain reconstruction using Agisoft Metashape.
+This project focuses on UAV-based photogrammetric processing, 3D reconstruction and terrain modelling using Agisoft Metashape.
 
-The project uses a downloaded aerial imagery dataset to perform photogrammetric processing, 3D point cloud generation, surface reconstruction, texture mapping and terrain modelling.
+The project uses an aerial imagery dataset documented by PIX4D to demonstrate image-based 3D reconstruction and geospatial product generation.
 
-The workflow includes sparse point cloud generation, dense point cloud processing, 3D mesh reconstruction, texture model generation, Digital Surface Model (DSM), Digital Terrain Model (DTM), DEM and orthomosaic generation.
+The workflow covers image alignment, sparse and dense point cloud generation, point cloud classification, 3D surface reconstruction, Digital Elevation Model (DEM), Digital Surface Model (DSM), Digital Terrain Model (DTM) and orthomosaic generation.
 
-The project demonstrates the application of photogrammetry and 3D geospatial modelling for terrain visualization, surface analysis and GIS applications.
+Additional terrain derivatives, including slope, aspect, contour and hillshade, are included to demonstrate the application of photogrammetric outputs in GIS-based terrain analysis.
 
-### Project Processing Preview
+The project demonstrates the practical application of UAV photogrammetry in surveying, 3D modelling, topographic analysis and geospatial data production.
 
-\<p align="center">
-&#x20; \<img src="SCREENSHOTS/01_Metashape_Project_Overview\.png" width="900" alt="Agisoft Metashape Project Overview">
-\</p>
+### Project Preview – Orthomosaic
+
+<p align="center">
+  <img src="OUTPUTS/Ortomosaic.png" width="950" alt="UAV Orthomosaic generated using Agisoft Metashape">
+</p>
 
 ---
 
 ## 2. Dataset Information
 
-The project uses the PIX4D example dataset documented in the official PIX4D documentation.
+The project uses the PIX4D example dataset documented in the official PIX4D example datasets documentation.
 
 ### Dataset Specifications
 
-| Parameter                | Dataset Information    |
-| ------------------------ | ---------------------- |
-| Location                 | Switzerland            |
-| UAV Platform             | eBee X (senseFly)      |
-| Camera                   | senseFly S.O.D.A.      |
-| Number of Images         | 101                    |
-| Image Dimensions         | 5472 × 3648 pixels     |
-| Flight Plan              | 2 flights, single grid |
-| Average GSD              | 2.39 cm                |
-| Area Covered             | 0.0441 km²             |
-| Image Coordinate System  | WGS 84                 |
-| Output Coordinate System | CH1903+ / LV95         |
-| Laser Scanner            | Leica RTC360           |
-| Number of Laser Scans    | 2                      |
+| Parameter | Dataset Information |
+|---|---|
+| Location | Switzerland |
+| UAV Platform | eBee X (senseFly) |
+| Camera | senseFly S.O.D.A. |
+| Number of Images | 101 |
+| Image Dimensions | 5472 × 3648 pixels |
+| Flight Plan | 2 flights, single grid |
+| Average GSD | 2.39 cm |
+| Area Covered | 0.0441 km² |
+| Image Coordinate System | WGS 84 |
+| Documented Output Coordinate System | CH1903+ / LV95 |
+| Laser Scanner | Leica RTC360 |
+| Number of Laser Scans | 2 |
 
-**Dataset Source:** [PIX4D Example Datasets](https://support.pix4d.com/hc/en-us/articles/360040354192)
+**Dataset Documentation:** [PIX4D Example Datasets](https://www.pix4d.com/)
 
-The original dataset documentation describes RGB imagery, point cloud data and a PIX4Dsurvey project file.
+The original dataset documentation describes UAV RGB imagery and additional survey-related data. The photogrammetric image-processing workflow documented in this repository was performed using Agisoft Metashape.
 
 ---
 
 ## 3. Project Objectives
 
 - Process UAV aerial imagery using Agisoft Metashape.
+- Align images and estimate camera positions.
 - Generate sparse and dense point clouds.
-- Perform 3D mesh reconstruction.
-- Generate textured 3D models.
-- Create Digital Surface Models (DSM).
-- Generate Digital Terrain Models (DTM).
-- Generate Digital Elevation Models (DEM).
-- Produce high-resolution orthomosaic imagery.
-- Understand the application of photogrammetry in GIS and terrain analysis.
+- Understand Ground Control Point (GCP) marking and adjustment.
+- Perform point cloud classification.
+- Generate 3D surface models.
+- Produce Digital Surface Models (DSM) and Digital Terrain Models (DTM).
+- Generate elevation and orthomosaic products.
+- Derive slope, aspect, contour and hillshade maps.
+- Explore the application of photogrammetry in GIS and terrain analysis.
 
 ---
 
 ## 4. Software and Technologies
 
-| Software / Technology  | Application                   |
-| ---------------------- | ----------------------------- |
-| Agisoft Metashape      | Photogrammetric processing    |
-| UAV RGB Imagery        | Image-based 3D reconstruction |
-| Point Cloud Processing | 3D spatial representation     |
-| DEM / DSM / DTM        | Terrain and surface modelling |
-| Orthomosaic Generation | Georeferenced aerial mapping  |
-| Photogrammetry         | 3D reconstruction and mapping |
+| Software / Technology | Application |
+|---|---|
+| Agisoft Metashape | Photogrammetric processing |
+| UAV RGB Imagery | Image-based 3D reconstruction |
+| GCPs | Georeferencing and accuracy improvement |
+| Sparse Point Cloud | Initial 3D reconstruction |
+| Dense Point Cloud | Detailed surface reconstruction |
+| 3D Mesh | Three-dimensional surface modelling |
+| DEM / DSM / DTM | Elevation and terrain modelling |
+| Orthomosaic | Georeferenced aerial image mapping |
+| GIS | Terrain analysis and visualization |
 
 ---
 
 ## 5. Photogrammetric Processing Methodology
 
-The project follows an image-based photogrammetric processing workflow in Agisoft Metashape.
+The project follows an image-based photogrammetric workflow using Agisoft Metashape.
 
 ### Processing Workflow
 
-1. UAV image dataset acquisition and import.
-2. Image alignment and camera position estimation.
-3. Sparse point cloud generation.
-4. Dense point cloud generation.
-5. Point cloud classification.
-6. 3D mesh reconstruction.
-7. Texture model generation.
-8. Digital Surface Model (DSM) generation.
-9. Digital Terrain Model (DTM) generation.
-10. Digital Elevation Model (DEM) generation.
-11. Orthomosaic generation.
-12. Final visualization and output preparation.
+1. **Image Acquisition and Import:** Import UAV RGB images into Agisoft Metashape and inspect the image dataset.
+2. **Image Alignment:** Match common image features, estimate camera positions and generate tie points.
+3. **Sparse Point Cloud Generation:** Generate the initial 3D reconstruction from aligned images.
+4. **GCP Marking and Coordinate Assignment:** Mark Ground Control Points in multiple overlapping images and assign their surveyed coordinates and coordinate reference system, if GCP survey data are available.
+5. **Camera Optimization and Adjustment:** Optimize camera alignment using available GCP coordinates and inspect control-point residuals. Checkpoints can be used for independent accuracy assessment.
+6. **Dense Point Cloud Generation:** Generate a detailed point cloud using depth-map reconstruction.
+7. **Point Cloud Classification:** Classify point cloud data into ground and other relevant surface categories.
+8. **3D Model Reconstruction:** Generate a 3D mesh from the reconstructed surface.
+9. **Texture Generation:** Apply image texture to the 3D model.
+10. **DEM / DSM / DTM Generation:** Generate elevation and surface models from the reconstructed data.
+11. **Orthomosaic Generation:** Produce a georeferenced aerial image mosaic.
+12. **Terrain Derivative Analysis:** Generate slope, aspect, contour and hillshade products.
+13. **Final Quality Review and Export:** Inspect outputs, coordinate reference systems and data completeness before export.
 
 ### Methodology Diagram
 
-\<p align="center">   \<img src="SCREENSHOTS/02_Photogrammetric_Methodology.png" width="950" alt="UAV Photogrammetry Methodology Workflow"> \</p>
+<p align="center">
+  <img src="SCREENSHOTS/02_Photogrammetric_Methodology.png" width="1000" alt="UAV Photogrammetry and GCP Adjustment Workflow">
+</p>
+
+**GCP Processing Note:** GCP adjustment requires surveyed ground-control coordinates and identifiable points in the UAV images. If these data are unavailable, the GCP stage should be omitted from the completed-processing record. Camera optimization using GCPs and independent checkpoint validation should not be claimed unless actually performed.
 
 ---
 
-## 6. Processing Screenshots
+## 6. Photogrammetric Processing Outputs
 
-The following section documents the photogrammetric processing stages completed in Agisoft Metashape.
+The following images document the actual processing results included in this repository.
 
-### 6.1 Image Alignment
+### 6.1 Sparse Point Cloud
 
-\<p align="center">
-&#x20; \<img src="SCREENSHOTS/03_Image_Alignment.png" width="900" alt="Image Alignment in Agisoft Metashape">
-\</p>
+<p align="center">
+  <img src="OUTPUTS/sprase_pointcloud.png" width="950" alt="Sparse Point Cloud Reconstruction">
+</p>
 
-### 6.2 Sparse Point Cloud
+The sparse point cloud represents the initial 3D reconstruction obtained from aligned aerial images.
 
-\<p align="center">
-&#x20; \<img src="SCREENSHOTS/04_Sparse_Point_Cloud.png" width="900" alt="Sparse Point Cloud">
-\</p>
+### 6.2 Dense Point Cloud
 
-### 6.3 Dense Point Cloud
+<p align="center">
+  <img src="OUTPUTS/Dense_Pointcloud.png" width="950" alt="Dense Point Cloud Reconstruction">
+</p>
 
-\<p align="center">
-&#x20; \<img src="SCREENSHOTS/05_Dense_Point_Cloud.png" width="900" alt="Dense Point Cloud">
-\</p>
-
-### 6.4 Point Cloud Classification
-
-\<p align="center">
-&#x20; \<img src="SCREENSHOTS/06_Point_Cloud_Classification.png" width="900" alt="Point Cloud Classification">
-\</p>
-
-### 6.5 3D Mesh Reconstruction
-
-\<p align="center">   \<img src="SCREENSHOTS/07_3D_Mesh.png" width="900" alt="3D Mesh Reconstruction"> \</p>
-
-### 6.6 Texture Model
-
-\<p align="center">
-&#x20; \<img src="SCREENSHOTS/08_Texture_Model.png" width="900" alt="Textured 3D Model">
-\</p>
+The dense point cloud provides a more detailed representation of the reconstructed surface.
 
 ---
 
-## 7. Final Photogrammetric Outputs
+## 7. Final Photogrammetric and Terrain Outputs
 
-The project generated the following photogrammetric and terrain products.
+### 7.1 Orthomosaic
 
-### 7.1 Digital Surface Model (DSM)
+<p align="center">
+  <img src="OUTPUTS/Ortomosaic.png" width="950" alt="UAV Orthomosaic">
+</p>
 
-\<p align="center">   \<img src="OUTPUTS/DSM.png" width="900" alt="Digital Surface Model"> \</p>
+The orthomosaic provides a georeferenced aerial image representation of the mapped area.
 
-### 7.2 Digital Terrain Model (DTM)
+### 7.2 Digital Elevation Model / Digital Surface Model
 
-\<p align="center">   \<img src="OUTPUTS/DTM.png" width="900" alt="Digital Terrain Model"> \</p>
+<p align="center">
+  <img src="OUTPUTS/DEM_DSM.png" width="950" alt="DEM and DSM Output">
+</p>
 
-### 7.3 Digital Elevation Model (DEM)
+The elevation output represents the reconstructed surface elevation information. DEM and DSM should be distinguished according to the surface represented and the processing configuration.
 
-\<p align="center">   \<img src="OUTPUTS/DEM.png" width="900" alt="Digital Elevation Model"> \</p>
+### 7.3 Digital Terrain Model (DTM)
 
-### 7.4 Orthomosaic
+<p align="center">
+  <img src="OUTPUTS/DTMpng.png" width="950" alt="Digital Terrain Model">
+</p>
 
-\<p align="center">   \<img src="OUTPUTS/Orthomosaic.png" width="900" alt="UAV Orthomosaic"> \</p>
+The DTM represents the terrain surface, ideally excluding above-ground objects through appropriate ground-point classification.
+
+### 7.4 Slope Map
+
+<p align="center">
+  <img src="OUTPUTS/slope_map.png" width="950" alt="Terrain Slope Map">
+</p>
+
+Slope analysis represents the rate of elevation change across the terrain.
+
+### 7.5 Aspect Map
+
+<p align="center">
+  <img src="OUTPUTS/Aspect.png" width="950" alt="Terrain Aspect Map">
+</p>
+
+Aspect analysis represents the direction that terrain slopes face.
+
+### 7.6 Contour Map
+
+<p align="center">
+  <img src="OUTPUTS/Contour_Map.jpg" width="950" alt="Terrain Contour Map">
+</p>
+
+Contour lines represent locations of equal elevation and help visualize terrain variation.
+
+### 7.7 Hillshade
+
+<p align="center">
+  <img src="OUTPUTS/Hillshading.png" width="950" alt="Terrain Hillshade Map">
+</p>
+
+Hillshade provides a shaded-relief visualization of the terrain surface.
 
 ---
 
 ## 8. Generated Project Outputs
 
-| Output                     | Description                                          |
-| -------------------------- | ---------------------------------------------------- |
-| Sparse Point Cloud         | Initial 3D reconstruction from aligned images        |
-| Dense Point Cloud          | Detailed 3D representation of the surveyed surface   |
-| Point Cloud Classification | Classification of point cloud points into categories |
-| 3D Mesh                    | Three-dimensional surface reconstruction             |
-| Texture Model              | Textured 3D surface representation                   |
-| DSM                        | Elevation of visible surface features                |
-| DTM                        | Ground terrain representation                        |
-| DEM                        | Digital elevation representation                     |
-| Orthomosaic                | Georeferenced aerial image mosaic                    |
+| Output | Description |
+|---|---|
+| Sparse Point Cloud | Initial 3D reconstruction from aligned images |
+| Dense Point Cloud | Detailed 3D representation of the surveyed surface |
+| Orthomosaic | Georeferenced aerial image mosaic |
+| DEM / DSM | Elevation and surface representation |
+| DTM | Ground terrain representation |
+| Slope Map | Terrain steepness analysis |
+| Aspect Map | Terrain slope-direction analysis |
+| Contour Map | Equal-elevation line representation |
+| Hillshade | Shaded-relief terrain visualization |
 
-**Note:** DSM and DEM are related elevation products. Their distinction depends on the surface represented and the processing configuration.
+**Important distinction:**
+- DSM represents the elevation of visible surface features, including buildings and vegetation.
+- DTM represents the bare-earth terrain surface.
+- DEM is a general term for digital elevation representation and may refer to different elevation-surface models depending on the workflow.
 
 ---
 
@@ -191,11 +225,11 @@ The project generated the following photogrammetric and terrain products.
 
 - UAV-based surveying and mapping.
 - 3D terrain reconstruction.
-- Digital elevation modelling.
+- Topographic and elevation modelling.
 - Infrastructure and engineering surveys.
-- Land surface visualization.
+- Surface and terrain visualization.
+- Slope and aspect analysis.
 - GIS and remote sensing applications.
-- Topographic analysis.
 - Environmental and spatial planning.
 
 ---
@@ -212,19 +246,18 @@ UAV-Photogrammetry-Metashape/
 │
 ├── SCREENSHOTS/
 │   ├── 01_Metashape_Project_Overview.png
-│   ├── 02_Photogrammetric_Methodology.png
-│   ├── 03_Image_Alignment.png
-│   ├── 04_Sparse_Point_Cloud.png
-│   ├── 05_Dense_Point_Cloud.png
-│   ├── 06_Point_Cloud_Classification.png
-│   ├── 07_3D_Mesh.png
-│   └── 08_Texture_Model.png
+│   └── 02_Photogrammetric_Methodology.png
 │
 ├── OUTPUTS/
-│   ├── DSM.png
-│   ├── DTM.png
-│   ├── DEM.png
-│   └── Orthomosaic.png
+│   ├── Ortomosaic.png
+│   ├── sprase_pointcloud.png
+│   ├── Dense_Pointcloud.png
+│   ├── DEM_DSM.png
+│   ├── DTMpng.png
+│   ├── slope_map.png
+│   ├── Aspect.png
+│   ├── Contour_Map.jpg
+│   └── Hillshading.png
 │
 └── DOCUMENTATION/
     └── Processing_Details.pdf
@@ -232,30 +265,35 @@ UAV-Photogrammetry-Metashape/
 
 ---
 
-## 11. Limitations
+## 11. Limitations and Accuracy Considerations
 
-- Processing quality depends on the quality and overlap of the input aerial imagery.
-- Dense reconstruction and mesh quality depend on image alignment and processing parameters.
-- Accurate elevation products require appropriate coordinate reference systems and elevation control.
-- Ground classification quality affects DTM generation.
-- Independent ground control points and checkpoints are needed for rigorous positional accuracy assessment.
+- Photogrammetric reconstruction quality depends on image resolution, overlap, image sharpness and camera geometry.
+- Dense point cloud and mesh quality depend on image alignment and reconstruction settings.
+- Accurate georeferencing requires reliable camera-position information or surveyed ground control points.
+- GCP adjustment requires known coordinates and correct identification of control points in the images.
+- Independent checkpoints are recommended for positional accuracy assessment.
+- Ground classification quality directly affects DTM generation.
+- Vegetation and other obstructions may limit the reconstruction of the actual ground surface.
+- Elevation products should be checked for their coordinate reference system and vertical reference.
 
 ---
 
 ## 12. Dataset Attribution
 
-Dataset documentation: PIX4D – Example Datasets.
+**Dataset Documentation:** PIX4D – Example Datasets.
 
-The original PIX4D documentation specifies that the example dataset is intended for personal or professional training. Commercial or promotional use requires the stated PIX4D courtesy attribution and linking requirements.
+The original PIX4D documentation specifies that the example dataset is intended for personal or professional training. Commercial or promotional use requires compliance with the attribution and linking requirements stated in the original dataset documentation.
+
+Please retain the required PIX4D attribution when publishing or distributing project materials.
 
 ---
 
 ## 13. Author
 
-**Sudip Adhikary**
-MSc Geoinformatics
+**Sudip Adhikary**  
+M.Sc. Geoinformatics
 
-**Technical Interests:** GIS | Remote Sensing | UAV Photogrammetry | Agisoft Metashape | ArcGIS Pro | Python | GeoAI
+**Technical Interests:** GIS | Remote Sensing | UAV Photogrammetry | Agisoft Metashape | ArcGIS Pro | Python | GeoAI | 3D Modelling
 
 **GitHub:** [sudip-gis](https://github.com/sudip-gis)
 
@@ -263,4 +301,4 @@ MSc Geoinformatics
 
 ---
 
-*This repository documents UAV photogrammetric processing, 3D reconstruction and terrain modelling performed using Agisoft Metashape.*
+*This repository documents UAV photogrammetric processing, 3D reconstruction, elevation modelling and terrain analysis using Agisoft Metashape.*
