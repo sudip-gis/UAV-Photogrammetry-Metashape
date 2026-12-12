@@ -111,7 +111,7 @@ The project follows an image-based photogrammetric workflow using Agisoft Metash
 ### Methodology Diagram
 
 <p align="center">
-  <img src="SCREENSHOTS/02_Photogrammetric_Methodology.png" width="1000" alt="UAV Photogrammetry and GCP Adjustment Workflow">
+  <img src="Documentation/Metashape_Methodology_Workflow.png" width="1000" alt="UAV Photogrammetry and GCP Adjustment Workflow">
 </p>
 
 **GCP Processing Note:** GCP adjustment requires surveyed ground-control coordinates and identifiable points in the UAV images. If these data are unavailable, the GCP stage should be omitted from the completed-processing record. Camera optimization using GCPs and independent checkpoint validation should not be claimed unless actually performed.
